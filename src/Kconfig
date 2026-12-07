@@ -44,6 +44,7 @@ source "src/rp2040/Kconfig"
 source "src/pru/Kconfig"
 source "src/ar100/Kconfig"
 source "src/linux/Kconfig"
+source "src/p3board/Kconfig"
 source "src/simulator/Kconfig"
 
 # Generic configuration options for serial ports
@@ -125,6 +126,10 @@ config WANT_NEOPIXEL
     depends on HAVE_GPIO
     default y
 config WANT_PULSE_COUNTER
+    bool
+    depends on HAVE_GPIO
+    default y
+config WANT_QUADRATURE
     bool
     depends on HAVE_GPIO
     default y
@@ -230,6 +235,9 @@ config WANT_NEOPIXEL
     depends on HAVE_GPIO
 config WANT_PULSE_COUNTER
     bool "Support measuring fan tachometer GPIO pins"
+    depends on HAVE_GPIO
+config WANT_QUADRATURE
+    bool "Support quadrature encoders (e.g. filament motion encoders)"
     depends on HAVE_GPIO
 comment "LCD chips"
 config WANT_ST7920

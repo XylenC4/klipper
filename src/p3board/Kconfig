@@ -1,0 +1,47 @@
+# Board support for the P3 control board (STM32F411). Kept in its own directory so that upstream
+# updates touch at most the single "source" line in src/Kconfig and one line in src/Makefile.
+
+config P3_BOARD
+    bool "P3 control board support (power, power LED, LCD init, CM3 flash mode)"
+    depends on MACH_STM32F411
+    default n
+    help
+        Switches the board's power enables on at MCU start, drives the
+        power-button LED (red until the CM3 runs, then green), initialises
+        the LCD controller and keeps the CM3 in USB-boot (flash) mode when
+        the button under the splice core is held at power-up. Runs without
+        any host configuration. Do not use these pins in printer.cfg:
+        PB4 PB5 PB6 PB7 PB8 PD1 PD2 PD3 PD4 PE2 PE12.
+
+config P3_HEATER_MAX_PWM_PERMILLE
+    int "P3 splice heater: maximum PWM duty (permille)"
+    depends on P3_BOARD
+    default 800
+    help
+        MCU hard limit for the splice heater on PA15 (hardware PWM).
+        Splicing uses 700. Above this the MCU shuts down.
+config P3_HEATER_MAX_ON_MS
+    int "P3 splice heater: maximum on-time per activation (ms)"
+    depends on P3_BOARD
+    default 12000
+config P3_HEATER_MIN_OFF_MS
+    int "P3 splice heater: minimum off-time between activations (ms)"
+    depends on P3_BOARD
+    default 5000
+config P3_HEATER_BUDGET_MS
+    int "P3 splice heater: maximum total on-time per window (ms)"
+    depends on P3_BOARD
+    default 40000
+config P3_HEATER_WINDOW_MS
+    int "P3 splice heater: budget window (ms)"
+    depends on P3_BOARD
+    default 120000
+
+config P3_TOUCH
+    bool "P3 resistive touch panel (4-wire)"
+    depends on P3_BOARD && WANT_ADC
+    default y
+    help
+        MCU side of the P3 screen's 4-wire resistive touch panel (PA0-PA3
+        on the P3): command config_resistive_touch, reports raw position
+        and pressure values to the host module p3_touch.
